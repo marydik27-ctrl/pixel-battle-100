@@ -132,16 +132,6 @@ display:block;
 margin-bottom:8px;
 }
 
-.form-group .creds{
-    display: flex;
-    gap: 10px;
-}
-
-.creds .input-block {
-    flex: 1 1 auto;
-}
-
-
 .main-button{
 width:100%;
 margin-top:15px;
@@ -358,23 +348,15 @@ aria-label="Открыть Telegram-бот для жалоб"
 <section id="registrationPage" class="page active">
 <div class="container">
 
-<h1>🎨 PIXEL BATTLE </h1>
+<h1>🎨 PIXEL BATTLE</h1>
 <p class="subtitle">Школа №100</p>
 
 <div class="panel">
 <h2>Регистрация</h2>
 
 <div class="form-group">
-<div class="creds">
-    <div class="input-block">
-        <label>Твой никнейм</label>
-        <input id="nickname" maxlength="20" placeholder="Например, PixelMaster">
-    </div>
-    <div class="input-block">
-        <label>Пароль</label>
-        <input type="password" id="password" maxlength="20" placeholder="Минимум 4 символа">
-    </div>
-</div>
+<label>Твой никнейм</label>
+<input id="nickname" maxlength="20" placeholder="Например, PixelMaster">
 </div>
 
 <div class="form-group">
@@ -413,7 +395,7 @@ aria-label="Открыть Telegram-бот для жалоб"
 <span>Я ознакомился и согласен с правилами конкурса</span>
 </label>
 
-<button class="main-button" id="enterButton" onclick="enterBattle()">ВОЙТИ В БАТТЛ</button>
+<button class="main-button" id="registerButton" onclick="register()">ВОЙТИ В БАТТЛ</button>
 
 <p class="info" id="authStatus"></p>
 </div>
@@ -563,8 +545,8 @@ aria-label="Открыть Telegram-бот для жалоб"
 // SUPABASE
 // =====================================
 
-const SUPABASE_URL = "https://krsyhgzkvlihfcibsprf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_oyDSiktkZKkU3nzl3vfrQQ_mcX0o1MP";
+const SUPABASE_URL = "https://idfpmoyqvvzgligskmrv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VXTVi3ds9imTbT6MCla47Q_fo5b2tXA";
 
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -660,264 +642,162 @@ if (e.target.id === "rulesModal") closeRules();
 // ПРОФИЛЬ
 // =====================================
 
-// =====================================
-// ЯДРО: РЕГИСТРАЦИЯ
-// =====================================
+async function loadProfile(userId) {
 
-async function doRegister(nickname, password, className) {
+const { data, error } = await db
+.from("profiles")
+.select("*")
+.eq("id", userId)
+.maybeSingle();
 
-  // 1. Техническая анонимная сессия
-  let { data: sessionData, error: sessionError } = await db.auth.getSession();
-  if (sessionError) throw sessionError;
+if (error) throw error;
 
-  let authUser = sessionData.session?.user;
-  if (!authUser) {
-    const result = await db.auth.signInAnonymously();
-    if (result.error) throw result.error;
-    authUser = result.data.user;
-  }
-
-  // 2. RPC регистрации
-  const { error: regErr } = await db.rpc("register_profile", {
-    p_username: nickname,
-    p_password: password,
-    p_class_name: className
-  });
-  if (regErr) throw regErr;
-
-  currentUser = { id: authUser.id, nickname, className };
-
-  await checkBan();
-  if (!currentUser) return;
-
-  await loadPixels();
-  await checkAdmin();
-  connectRealtime();
-  enterGame();
+return data;
 }
 
-
-// =====================================
-// ЯДРО: ВХОД
-// =====================================
-
-async function doLogin(nickname, password) {
-
-  // 1. Техническая анонимная сессия
-  let { data: sessionData, error: sessionError } = await db.auth.getSession();
-  if (sessionError) throw sessionError;
-
-  let authUser = sessionData.session?.user;
-  if (!authUser) {
-    const result = await db.auth.signInAnonymously();
-    if (result.error) throw result.error;
-    authUser = result.data.user;
-  }
-
-  // 2. RPC входа
-  const { data, error } = await db.rpc("login_profile", {
-    p_username: nickname,
-    p_password: password
-  });
-  if (error) throw error;
-
-  const className = data[0].class_name;
-  currentUser = { id: authUser.id, nickname, className };
-
-  await checkBan();
-  if (!currentUser) return;
-
-  await loadPixels();
-  await checkAdmin();
-  connectRealtime();
-  enterGame();
-}
-
-
-// =====================================
-// ОБЁРТКИ (если понадобятся отдельные кнопки)
-// =====================================
 
 async function register() {
-  const nickname = document.getElementById("nickname").value.trim();
-  const password = document.getElementById("password").value;
-  const classNumber = document.getElementById("classNumber").value;
-  const classLetter = document.getElementById("classLetter").value;
-  const agree = document.getElementById("agreeRules").checked;
 
-  if (!nickname || !password || !classNumber || !classLetter)
-    return alert("Заполни все поля!");
-  if (!/^[\p{L}\p{N}_ -]{2,20}$/u.test(nickname))
-    return alert("Недопустимый ник.");
-  if (password.length < 4)
-    return alert("Пароль минимум 4 символа.");
-  if (!agree)
-    return alert("Нужно согласиться с правилами.");
+const nickname = document.getElementById("nickname").value.trim();
+const classNumber = document.getElementById("classNumber").value;
+const classLetter = document.getElementById("classLetter").value;
+const agree = document.getElementById("agreeRules").checked;
 
-  try {
-    await doRegister(nickname, password, classNumber + classLetter);
-  } catch (error) {
-    console.error(error);
-    if (error.code === "P0001" && error.message.includes("USERNAME_TAKEN"))
-      alert("Этот ник уже занят. Попробуй войти.");
-    else
-      alert("Ошибка регистрации: " + error.message);
-  }
+if (!nickname || !classNumber || !classLetter) {
+alert("Заполни все поля!");
+return;
 }
 
-async function login() {
-  const nickname = document.getElementById("nickname").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!nickname || !password)
-    return alert("Введи ник и пароль.");
-
-  try {
-    await doLogin(nickname, password);
-  } catch (error) {
-    console.error(error);
-    if (error.code === "P0001" && error.message.includes("USER_NOT_FOUND"))
-      alert("Пользователь не найден.");
-    else if (error.code === "P0001" && error.message.includes("WRONG_PASSWORD"))
-      alert("Неверный пароль.");
-    else if (error.code === "P0001" && error.message.includes("LOCKED"))
-      alert("Слишком много попыток. Подожди 15 минут.");
-    else
-      alert("Ошибка входа: " + error.message);
-  }
+if (!/^[\p{L}\p{N}_ -]{2,20}$/u.test(nickname)) {
+alert("Никнейм должен содержать от 2 до 20 допустимых символов.");
+return;
 }
 
-async function enterBattle() {
-
-  const nickname = document.getElementById("nickname").value.trim();
-  const password = document.getElementById("password").value;
-  const classNumber = document.getElementById("classNumber").value;
-  const classLetter = document.getElementById("classLetter").value;
-  const agree = document.getElementById("agreeRules").checked;
-
-  // Общая валидация
-  if (!nickname || !password) {
-    alert("Введи ник и пароль.");
-    return;
-  }
-  if (!/^[\p{L}\p{N}_ -]{2,20}$/u.test(nickname)) {
-    alert("Никнейм должен содержать от 2 до 20 допустимых символов.");
-    return;
-  }
-  if (password.length < 4) {
-    alert("Пароль должен быть не короче 4 символов.");
-    return;
-  }
-  if (Date.now() > END_DATE.getTime()) {
-    alert("Конкурс уже завершён!");
-    return;
-  }
-
-  const button = document.getElementById("enterButton");
-  button.disabled = true;
-  document.getElementById("authStatus").textContent = "Проверка...";
-
-  try {
-    // 1. Проверяем, занят ли ник (через RPC, чтобы не раскрывать profiles)
-    const { data: exists, error: existsErr } = await db.rpc("username_exists", {
-      p_username: nickname
-    });
-    if (existsErr) throw existsErr;
-
-    if (exists) {
-      // 2a. Ник есть → это вход. Пароль уже проверит login_profile.
-      await doLogin(nickname, password);
-    } else {
-      // 2b. Ника нет → это регистрация. Требуем класс и согласие.
-      if (!classNumber || !classLetter) {
-        alert("Для регистрации выбери класс и букву.");
-        return;
-      }
-      if (!agree) {
-        alert("Для регистрации нужно согласиться с правилами.");
-        return;
-      }
-      await doRegister(nickname, password, classNumber + classLetter);
-    }
-
-  } catch (error) {
-    console.error(error);
-
-    const msg = error.message || "";
-
-    if (error.code === "P0001" && msg.includes("WRONG_PASSWORD")) {
-      alert(
-        "Неверный пароль для ника «" + nickname + "».\n\n" +
-        "Если это твой ник — проверь пароль и попробуй снова.\n" +
-        "Если ты хотел зарегистрировать новый ник — этот уже занят, выбери другой."
-      );
-    } else if (error.code === "P0001" && msg.includes("LOCKED")) {
-      alert("Слишком много неудачных попыток. Подожди 15 минут и попробуй снова.");
-    } else if (error.code === "P0001" && msg.includes("USERNAME_TAKEN")) {
-      alert("Этот ник уже занят. Попробуй войти под ним или выбери другой ник.");
-    } else if (error.code === "P0001" && msg.includes("WEAK_PASSWORD")) {
-      alert("Слишком короткий пароль.");
-    } else {
-      alert("Не удалось войти: " + msg);
-    }
-  } finally {
-    button.disabled = false;
-    document.getElementById("authStatus").textContent = "";
-  }
+if (!agree) {
+alert("Для участия необходимо согласиться с правилами!");
+return;
 }
 
-// =====================================
-// ПОКАЗ ИГРОВОЙ СТРАНИЦЫ
-// =====================================
+if (Date.now() > END_DATE.getTime()) {
+alert("Конкурс уже завершён!");
+return;
+}
+
+const button = document.getElementById("registerButton");
+button.disabled = true;
+document.getElementById("authStatus").textContent = "Подключение...";
+
+try {
+
+let { data: sessionData, error: sessionError } = await db.auth.getSession();
+
+if (sessionError) throw sessionError;
+
+let authUser = sessionData.session?.user;
+
+if (!authUser) {
+const result = await db.auth.signInAnonymously();
+if (result.error) throw result.error;
+authUser = result.data.user;
+}
+
+const className = classNumber + classLetter;
+
+const { error: metaError } = await db.auth.updateUser({
+data: {
+username: nickname,
+class_name: className
+}
+});
+
+if (metaError) throw metaError;
+
+const { error: profileError } = await db
+.from("profiles")
+.upsert({
+id: authUser.id,
+username: nickname,
+class_name: className
+}, { onConflict: "id" });
+
+if (profileError) throw profileError;
+
+currentUser = {
+id: authUser.id,
+nickname,
+className
+};
+
+await checkBan();
+if (!currentUser) return;
+
+await loadPixels();
+await checkAdmin();
+
+connectRealtime();
+enterGame();
+
+} catch (error) {
+
+console.error(error);
+alert("Ошибка регистрации: " + error.message);
+
+} finally {
+
+button.disabled = false;
+document.getElementById("authStatus").textContent = "";
+}
+}
+
 
 function enterGame() {
-  document.getElementById("playerInfo").textContent =
-    currentUser.nickname + " | Класс: " + currentUser.className;
 
-  showPage("gamePage");
-  draw();
-  updateCooldown();
+document.getElementById("playerInfo").textContent =
+currentUser.nickname + " | Класс: " + currentUser.className;
+
+showPage("gamePage");
+draw();
+updateCooldown();
 }
 
 
 async function restoreSession() {
 
-  try {
-    const { data, error } = await db.auth.getSession();
-    if (error) throw error;
+try {
 
-    const authUser = data.session?.user;
-    if (!authUser) return;
+const { data, error } = await db.auth.getSession();
+if (error) throw error;
 
-    // RPC вместо прямого select — profiles закрыт RLS
-    const { data: rows, error: profErr } = await db.rpc("get_my_profile");
-    if (profErr) throw profErr;
+const authUser = data.session?.user;
+if (!authUser) return;
 
-    if (!rows || rows.length === 0) {
-      await db.auth.signOut();
-      showPage("registrationPage");
-      return;
-    }
+const profile = await loadProfile(authUser.id);
 
-    currentUser = {
-      id: authUser.id,
-      nickname: rows[0].username,
-      className: rows[0].class_name
-    };
+if (!profile) {
+showPage("registrationPage");
+return;
+}
 
-    await checkBan();
-    if (!currentUser) return;
+currentUser = {
+id: authUser.id,
+nickname: profile.username,
+className: profile.class_name
+};
 
-    await loadPixels();
-    await checkAdmin();
+await checkBan();
+if (!currentUser) return;
 
-    connectRealtime();
-    enterGame();
+await loadPixels();
+await checkAdmin();
 
-  } catch (error) {
-    console.error(error);
-    alert("Не удалось загрузить данные: " + error.message);
-  }
+connectRealtime();
+enterGame();
+
+} catch (error) {
+
+console.error(error);
+alert("Не удалось загрузить данные: " + error.message);
+}
 }
 
 
@@ -1419,8 +1299,8 @@ usersList.innerHTML = "Загрузка...";
 pixelsList.innerHTML = "Загрузка...";
 
 const [profilesResult, bansResult] = await Promise.all([
-  db.rpc("admin_list_profiles"),
-  db.from("bans").select("*")
+db.from("profiles").select("*").order("created_at"),
+db.from("bans").select("*")
 ]);
 
 if (profilesResult.error || bansResult.error) {
