@@ -42,8 +42,6 @@ padding:12px;
 width:100%;
 }
 
-/* БОТ ДЛЯ ЖАЛОБ */
-
 .report-bot{
 position:fixed;
 left:20px;
@@ -127,20 +125,21 @@ margin:15px 0;
 }
 
 .form-group{margin:15px 0}
+
 .form-group label{
 display:block;
 margin-bottom:8px;
 }
 
 .form-group .creds{
-    display: flex;
-    gap: 10px;
+display:flex;
+gap:10px;
 }
 
-.creds .input-block {
-    flex: 1 1 auto;
+.creds .input-block{
+flex:1 1 auto;
+min-width:0;
 }
-
 
 .main-button{
 width:100%;
@@ -230,8 +229,6 @@ padding:3px;
 cursor:pointer;
 }
 
-/* ОБЛАСТЬ ВОКРУГ ХОЛСТА */
-
 .canvas-viewport{
 width:min(90vw,550px);
 height:min(90vw,550px);
@@ -243,8 +240,6 @@ border-radius:8px;
 position:relative;
 touch-action:none;
 }
-
-/* ПЕРЕМЕЩАЕМЫЙ ХОЛСТ */
 
 .canvas-stage{
 position:absolute;
@@ -317,6 +312,7 @@ margin:10px;
 }
 
 @media(max-width:500px){
+
 .page{padding:15px 10px}
 .panel{padding:14px}
 
@@ -331,13 +327,17 @@ padding:10px 12px;
 width:35px;
 height:35px;
 }
+
+.form-group .creds{
+flex-direction:column;
+}
 }
 </style>
 </head>
 
 <body>
 
-<!-- КНОПКА БОТА ДЛЯ ЖАЛОБ -->
+<!-- БОТ ДЛЯ ЖАЛОБ -->
 
 <a
 class="report-bot"
@@ -353,31 +353,39 @@ aria-label="Открыть Telegram-бот для жалоб"
 </span>
 </a>
 
+
 <!-- РЕГИСТРАЦИЯ -->
 
 <section id="registrationPage" class="page active">
 <div class="container">
 
-<h1>🎨 PIXEL BATTLE </h1>
+<h1>🎨 PIXEL BATTLE</h1>
 <p class="subtitle">Школа №100</p>
 
 <div class="panel">
-<h2>Регистрация</h2>
+
+<h2>Регистрация / Вход</h2>
 
 <div class="form-group">
 <div class="creds">
-    <div class="input-block">
-        <label>Твой никнейм</label>
-        <input id="nickname" maxlength="20" placeholder="Например, PixelMaster">
-    </div>
-    <div class="input-block">
-        <label>Пароль</label>
-        <input type="password" id="password" maxlength="20" placeholder="Минимум 4 символа">
-    </div>
+
+<div class="input-block">
+<label>Твой никнейм</label>
+<input id="nickname" maxlength="20"
+placeholder="Например, PixelMaster">
+</div>
+
+<div class="input-block">
+<label>Пароль</label>
+<input type="password" id="password"
+maxlength="20" placeholder="Минимум 4 символа">
+</div>
+
 </div>
 </div>
 
 <div class="form-group">
+
 <label>Твой класс</label>
 
 <div style="display:flex;gap:10px">
@@ -395,33 +403,36 @@ aria-label="Открыть Telegram-бот для жалоб"
 
 <select id="classLetter">
 <option value="">Буква</option>
-<option value="А">А</option>
-<option value="Б">Б</option>
-<option value="В">В</option>
-<option value="Г">Г</option>
-<option value="Д">Д</option>
-<option value="Е">Е</option>
 </select>
 
 </div>
 </div>
 
-<button class="rules-button" onclick="openRules()">📜 ПРОЧИТАТЬ ПРАВИЛА</button>
+<button class="rules-button" onclick="openRules()">
+📜 ПРОЧИТАТЬ ПРАВИЛА
+</button>
 
 <label class="agreement">
 <input type="checkbox" id="agreeRules">
 <span>Я ознакомился и согласен с правилами конкурса</span>
 </label>
 
-<button class="main-button" id="enterButton" onclick="enterBattle()">ВОЙТИ В БАТТЛ</button>
+<button class="main-button" id="enterButton"
+onclick="enterBattle()">
+ВОЙТИ В БАТТЛ
+</button>
 
 <p class="info" id="authStatus"></p>
+
 </div>
 
-<p class="info">Конкурс завершится 30 декабря 2026 года.</p>
+<p class="info">
+Конкурс завершится 30 декабря 2026 года.
+</p>
 
 </div>
 </section>
+
 
 <!-- ПРАВИЛА -->
 
@@ -431,40 +442,56 @@ aria-label="Открыть Telegram-бот для жалоб"
 <h2>📜 ПРАВИЛА ПИКСЕЛЬ БАТТЛА</h2>
 
 <div class="rule-section">
+
 <h3 class="red">🚫 СТРОГО ЗАПРЕЩЕНО</h3>
+
 <ol>
 <li>Любые политические символы, лозунги и пропаганда. Игра вне политики.</li>
-<li>Экстремистская символика и нацизм. Свастики (в любом виде), символы ненависти.</li>
+<li>Экстремистская символика и нацизм. Свастики в любом виде, символы ненависти.</li>
 <li>Никаких обидных надписей в адрес конкретных людей.</li>
 <li>Контент 18+. Пошлые, пугающие или непристойные изображения.</li>
 <li>Использование скриптов, ботов и читов. Играем честно, своими руками.</li>
 <li>Персональные данные. Нельзя писать реальные номера телефонов, адреса или полные имена людей без их согласия.</li>
 </ol>
+
 </div>
 
 <div class="rule-section">
+
 <h3 class="yellow">⚠️ СИСТЕМА ШТРАФОВ</h3>
+
 <p><b>Грубое нарушение</b> (политика, оскорбления, экстремистская символика):</p>
+
 <p>Штраф: <b>-5% вашей территории класса</b> при подсчёте итогов.</p>
+
 <p><b>Систематическое нарушение</b> (5 нарушений за игру) или вопиющий случай — <b>ДИСКВАЛИФИКАЦИЯ КЛАССА.</b></p>
+
 <p>Класс будет снят с участия.</p>
+
 <p>Управляющие событием оставляют за собой право наказать за то, что не описано в правилах, если это вредит игре и участникам.</p>
+
 </div>
 
 <div class="rule-section">
+
 <h3 class="green">✅ ЧТО МОЖНО И НУЖНО ДЕЛАТЬ</h3>
+
 <ul>
 <li>Рисовать своих персонажей, пиксель-арт, еду, природу.</li>
 <li>Создавать флаг или логотип своего класса.</li>
-<li>Писать добрые шутки и мемы (без нарушения правил).</li>
+<li>Писать добрые шутки и мемы без нарушения правил.</li>
 <li>Объединяться и строить масштабные проекты.</li>
 </ul>
-</div>
-
-<button class="main-button" onclick="closeRules()">ПОНЯТНО</button>
 
 </div>
+
+<button class="main-button" onclick="closeRules()">
+ПОНЯТНО
+</button>
+
 </div>
+</div>
+
 
 <!-- ИГРА -->
 
@@ -475,6 +502,7 @@ aria-label="Открыть Telegram-бот для жалоб"
 <p class="subtitle" id="playerInfo"></p>
 
 <div class="panel">
+
 <div class="game-layout">
 
 <div>
@@ -483,19 +511,34 @@ aria-label="Открыть Telegram-бот для жалоб"
 </div>
 
 <div class="toolbar">
+
 <button class="secondary" onclick="changeZoom(-0.2)">−</button>
-<span id="zoomValue" style="align-self:center;min-width:55px;text-align:center">100%</span>
+
+<span id="zoomValue"
+style="align-self:center;min-width:55px;text-align:center">
+100%
+</span>
+
 <button class="secondary" onclick="changeZoom(0.2)">+</button>
-<button class="secondary" onclick="resetView()">Сбросить вид</button>
+
+<button class="secondary" onclick="resetView()">
+Сбросить вид
+</button>
+
 </div>
 
 <div class="canvas-viewport" id="viewport">
+
 <div class="canvas-stage" id="canvasStage">
+
 <canvas id="gameCanvas" width="500" height="500"></canvas>
+
 </div>
 </div>
 
-<div class="cooldown" id="cooldownText">Загрузка...</div>
+<div class="cooldown" id="cooldownText">
+Загрузка...
+</div>
 
 <div class="info">
 ПК: зажми правую кнопку мыши и двигай холст.<br>
@@ -503,10 +546,12 @@ aria-label="Открыть Telegram-бот для жалоб"
 </div>
 
 <div class="movement">
+
 <button class="up" onclick="moveCanvas(0,-40)">▲</button>
 <button class="left" onclick="moveCanvas(-40,0)">◀</button>
 <button class="down" onclick="moveCanvas(0,40)">▼</button>
 <button class="right" onclick="moveCanvas(40,0)">▶</button>
+
 </div>
 
 <p class="info">
@@ -518,15 +563,22 @@ aria-label="Открыть Telegram-бот для жалоб"
 </div>
 
 <div class="panel">
+
 <h3 style="text-align:center">⏳ До окончания конкурса</h3>
+
 <h2 id="eventTimer">Загрузка...</h2>
+
 <p class="info">Окончание: 30 декабря 2026 года</p>
+
 </div>
 
-<button class="secondary" onclick="logout()">Выйти из аккаунта</button>
+<button class="secondary" onclick="logout()">
+Выйти из аккаунта
+</button>
 
 </div>
 </section>
+
 
 <!-- АДМИН-ПАНЕЛЬ -->
 
@@ -536,26 +588,46 @@ aria-label="Открыть Telegram-бот для жалоб"
 <h1>⚙️ АДМИН-ПАНЕЛЬ</h1>
 
 <div class="panel">
+
 <h2>Участники</h2>
 <div id="usersList"></div>
+
 </div>
 
 <div class="panel">
+
 <h2>Информация о пикселях</h2>
-<p class="info">Чтобы выбрать пиксель для удаления, вернись в игру и нажми на него.</p>
-<div id="adminCanvasInfo">Выбранный пиксель: нет</div>
-<button class="danger main-button" onclick="deleteSelectedPixel()">УДАЛИТЬ ВЫБРАННЫЙ ПИКСЕЛЬ</button>
+
+<p class="info">
+Чтобы выбрать пиксель для удаления, вернись в игру и нажми на него.
+</p>
+
+<div id="adminCanvasInfo">
+Выбранный пиксель: нет
+</div>
+
+<button class="danger main-button"
+onclick="deleteSelectedPixel()">
+УДАЛИТЬ ВЫБРАННЫЙ ПИКСЕЛЬ
+</button>
+
 </div>
 
 <div class="panel">
+
 <h2>Все установленные пиксели</h2>
 <div id="pixelsList"></div>
+
 </div>
 
-<button class="secondary main-button" onclick="showPage('gamePage')">ВЕРНУТЬСЯ В ИГРУ</button>
+<button class="secondary main-button"
+onclick="showPage('gamePage')">
+ВЕРНУТЬСЯ В ИГРУ
+</button>
 
 </div>
 </section>
+
 
 <script>
 
@@ -563,10 +635,14 @@ aria-label="Открыть Telegram-бот для жалоб"
 // SUPABASE
 // =====================================
 
-const SUPABASE_URL = "https://krsyhgzkvlihfcibsprf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_oyDSiktkZKkU3nzl3vfrQQ_mcX0o1MP";
+const SUPABASE_URL =
+"https://krsyhgzkvlihfcibsprf.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_oyDSiktkZKkU3nzl3vfrQQ_mcX0o1MP";
 
 const { createClient } = supabase;
+
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 
@@ -605,21 +681,88 @@ const CELL_SIZE = 1;
 const GRID_SIZE = 500;
 
 const COOLDOWN = 20;
+
 const END_DATE = new Date(2026, 11, 30, 23, 59, 59);
 
 let realtimeChannel = null;
 
 
+// =====================================
+// ВЫБОР БУКВ КЛАССА
+// =====================================
+
+const classNumberSelect =
+document.getElementById("classNumber");
+
+const classLetterSelect =
+document.getElementById("classLetter");
+
+function updateClassLetters() {
+
+    const number = Number(classNumberSelect.value);
+
+    let letters = [];
+
+    if (number >= 5 && number <= 9) {
+
+        letters = [
+            "А", "Б", "В", "Г", "Д", "Е", "Ж"
+        ];
+
+    } else if (number >= 10 && number <= 11) {
+
+        letters = ["А", "Б", "В"];
+
+    }
+
+    classLetterSelect.innerHTML =
+    '<option value="">Буква</option>';
+
+    letters.forEach(letter => {
+
+        const option = document.createElement("option");
+
+        option.value = letter;
+        option.textContent = letter;
+
+        classLetterSelect.appendChild(option);
+
+    });
+}
+
+classNumberSelect.addEventListener(
+"change",
+updateClassLetters
+);
+
+
+// =====================================
+// КУЛДАУН
+// =====================================
+
 function cooldownKey() {
-return currentUser ? "pb_cooldown_" + currentUser.id : "";
+
+    return currentUser
+        ? "pb_cooldown_" + currentUser.id
+        : "";
+
 }
 
 function getLastPixelTime() {
-return Number(localStorage.getItem(cooldownKey()) || 0);
+
+    return Number(
+        localStorage.getItem(cooldownKey()) || 0
+    );
+
 }
 
 function setLastPixelTime(value) {
-localStorage.setItem(cooldownKey(), String(value));
+
+    localStorage.setItem(
+        cooldownKey(),
+        String(value)
+    );
+
 }
 
 
@@ -629,295 +772,515 @@ localStorage.setItem(cooldownKey(), String(value));
 
 function showPage(pageId) {
 
-document.querySelectorAll(".page").forEach(p =>
-p.classList.remove("active")
-);
+    document.querySelectorAll(".page").forEach(p =>
+        p.classList.remove("active")
+    );
 
-document.getElementById(pageId).classList.add("active");
+    document.getElementById(pageId).classList.add("active");
 
-if (pageId === "gamePage") {
-draw();
-updateTransform();
-}
+    if (pageId === "gamePage") {
 
-if (pageId === "adminPage") updateAdmin();
+        draw();
+        updateTransform();
+
+    }
+
+    if (pageId === "adminPage") {
+
+        updateAdmin();
+
+    }
+
 }
 
 function openRules() {
-document.getElementById("rulesModal").classList.add("show");
+
+    document.getElementById("rulesModal")
+    .classList.add("show");
+
 }
 
 function closeRules() {
-document.getElementById("rulesModal").classList.remove("show");
+
+    document.getElementById("rulesModal")
+    .classList.remove("show");
+
 }
 
-document.getElementById("rulesModal").addEventListener("click", e => {
-if (e.target.id === "rulesModal") closeRules();
+document.getElementById("rulesModal")
+.addEventListener("click", e => {
+
+    if (e.target.id === "rulesModal") {
+        closeRules();
+    }
+
 });
 
 
 // =====================================
-// ПРОФИЛЬ
-// =====================================
-
-// =====================================
-// ЯДРО: РЕГИСТРАЦИЯ
+// РЕГИСТРАЦИЯ
 // =====================================
 
 async function doRegister(nickname, password, className) {
 
-  // 1. Техническая анонимная сессия
-  let { data: sessionData, error: sessionError } = await db.auth.getSession();
-  if (sessionError) throw sessionError;
+    let { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
 
-  let authUser = sessionData.session?.user;
-  if (!authUser) {
-    const result = await db.auth.signInAnonymously();
-    if (result.error) throw result.error;
-    authUser = result.data.user;
-  }
+    if (sessionError) throw sessionError;
 
-  // 2. RPC регистрации
-  const { error: regErr } = await db.rpc("register_profile", {
-    p_username: nickname,
-    p_password: password,
-    p_class_name: className
-  });
-  if (regErr) throw regErr;
+    let authUser = sessionData.session?.user;
 
-  currentUser = { id: authUser.id, nickname, className };
+    if (!authUser) {
 
-  await checkBan();
-  if (!currentUser) return;
+        const result = await db.auth.signInAnonymously();
 
-  await loadPixels();
-  await checkAdmin();
-  connectRealtime();
-  enterGame();
-}
+        if (result.error) throw result.error;
 
+        authUser = result.data.user;
 
-// =====================================
-// ЯДРО: ВХОД
-// =====================================
-
-async function doLogin(nickname, password) {
-
-  // 1. Техническая анонимная сессия
-  let { data: sessionData, error: sessionError } = await db.auth.getSession();
-  if (sessionError) throw sessionError;
-
-  let authUser = sessionData.session?.user;
-  if (!authUser) {
-    const result = await db.auth.signInAnonymously();
-    if (result.error) throw result.error;
-    authUser = result.data.user;
-  }
-
-  // 2. RPC входа
-  const { data, error } = await db.rpc("login_profile", {
-    p_username: nickname,
-    p_password: password
-  });
-  if (error) throw error;
-
-  const className = data[0].class_name;
-  currentUser = { id: authUser.id, nickname, className };
-
-  await checkBan();
-  if (!currentUser) return;
-
-  await loadPixels();
-  await checkAdmin();
-  connectRealtime();
-  enterGame();
-}
-
-
-// =====================================
-// ОБЁРТКИ (если понадобятся отдельные кнопки)
-// =====================================
-
-async function register() {
-  const nickname = document.getElementById("nickname").value.trim();
-  const password = document.getElementById("password").value;
-  const classNumber = document.getElementById("classNumber").value;
-  const classLetter = document.getElementById("classLetter").value;
-  const agree = document.getElementById("agreeRules").checked;
-
-  if (!nickname || !password || !classNumber || !classLetter)
-    return alert("Заполни все поля!");
-  if (!/^[\p{L}\p{N}_ -]{2,20}$/u.test(nickname))
-    return alert("Недопустимый ник.");
-  if (password.length < 4)
-    return alert("Пароль минимум 4 символа.");
-  if (!agree)
-    return alert("Нужно согласиться с правилами.");
-
-  try {
-    await doRegister(nickname, password, classNumber + classLetter);
-  } catch (error) {
-    console.error(error);
-    if (error.code === "P0001" && error.message.includes("USERNAME_TAKEN"))
-      alert("Этот ник уже занят. Попробуй войти.");
-    else
-      alert("Ошибка регистрации: " + error.message);
-  }
-}
-
-async function login() {
-  const nickname = document.getElementById("nickname").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!nickname || !password)
-    return alert("Введи ник и пароль.");
-
-  try {
-    await doLogin(nickname, password);
-  } catch (error) {
-    console.error(error);
-    if (error.code === "P0001" && error.message.includes("USER_NOT_FOUND"))
-      alert("Пользователь не найден.");
-    else if (error.code === "P0001" && error.message.includes("WRONG_PASSWORD"))
-      alert("Неверный пароль.");
-    else if (error.code === "P0001" && error.message.includes("LOCKED"))
-      alert("Слишком много попыток. Подожди 15 минут.");
-    else
-      alert("Ошибка входа: " + error.message);
-  }
-}
-
-async function enterBattle() {
-
-  const nickname = document.getElementById("nickname").value.trim();
-  const password = document.getElementById("password").value;
-  const classNumber = document.getElementById("classNumber").value;
-  const classLetter = document.getElementById("classLetter").value;
-  const agree = document.getElementById("agreeRules").checked;
-
-  // Общая валидация
-  if (!nickname || !password) {
-    alert("Введи ник и пароль.");
-    return;
-  }
-  if (!/^[\p{L}\p{N}_ -]{2,20}$/u.test(nickname)) {
-    alert("Никнейм должен содержать от 2 до 20 допустимых символов.");
-    return;
-  }
-  if (password.length < 4) {
-    alert("Пароль должен быть не короче 4 символов.");
-    return;
-  }
-  if (Date.now() > END_DATE.getTime()) {
-    alert("Конкурс уже завершён!");
-    return;
-  }
-
-  const button = document.getElementById("enterButton");
-  button.disabled = true;
-  document.getElementById("authStatus").textContent = "Проверка...";
-
-  try {
-    // 1. Проверяем, занят ли ник (через RPC, чтобы не раскрывать profiles)
-    const { data: exists, error: existsErr } = await db.rpc("username_exists", {
-      p_username: nickname
-    });
-    if (existsErr) throw existsErr;
-
-    if (exists) {
-      // 2a. Ник есть → это вход. Пароль уже проверит login_profile.
-      await doLogin(nickname, password);
-    } else {
-      // 2b. Ника нет → это регистрация. Требуем класс и согласие.
-      if (!classNumber || !classLetter) {
-        alert("Для регистрации выбери класс и букву.");
-        return;
-      }
-      if (!agree) {
-        alert("Для регистрации нужно согласиться с правилами.");
-        return;
-      }
-      await doRegister(nickname, password, classNumber + classLetter);
     }
 
-  } catch (error) {
-    console.error(error);
+    const { error: regErr } = await db.rpc(
+        "register_profile",
+        {
+            p_username: nickname,
+            p_password: password,
+            p_class_name: className
+        }
+    );
 
-    const msg = error.message || "";
-
-    if (error.code === "P0001" && msg.includes("WRONG_PASSWORD")) {
-      alert(
-        "Неверный пароль для ника «" + nickname + "».\n\n" +
-        "Если это твой ник — проверь пароль и попробуй снова.\n" +
-        "Если ты хотел зарегистрировать новый ник — этот уже занят, выбери другой."
-      );
-    } else if (error.code === "P0001" && msg.includes("LOCKED")) {
-      alert("Слишком много неудачных попыток. Подожди 15 минут и попробуй снова.");
-    } else if (error.code === "P0001" && msg.includes("USERNAME_TAKEN")) {
-      alert("Этот ник уже занят. Попробуй войти под ним или выбери другой ник.");
-    } else if (error.code === "P0001" && msg.includes("WEAK_PASSWORD")) {
-      alert("Слишком короткий пароль.");
-    } else {
-      alert("Не удалось войти: " + msg);
-    }
-  } finally {
-    button.disabled = false;
-    document.getElementById("authStatus").textContent = "";
-  }
-}
-
-// =====================================
-// ПОКАЗ ИГРОВОЙ СТРАНИЦЫ
-// =====================================
-
-function enterGame() {
-  document.getElementById("playerInfo").textContent =
-    currentUser.nickname + " | Класс: " + currentUser.className;
-
-  showPage("gamePage");
-  draw();
-  updateCooldown();
-}
-
-
-async function restoreSession() {
-
-  try {
-    const { data, error } = await db.auth.getSession();
-    if (error) throw error;
-
-    const authUser = data.session?.user;
-    if (!authUser) return;
-
-    // RPC вместо прямого select — profiles закрыт RLS
-    const { data: rows, error: profErr } = await db.rpc("get_my_profile");
-    if (profErr) throw profErr;
-
-    if (!rows || rows.length === 0) {
-      await db.auth.signOut();
-      showPage("registrationPage");
-      return;
-    }
+    if (regErr) throw regErr;
 
     currentUser = {
-      id: authUser.id,
-      nickname: rows[0].username,
-      className: rows[0].class_name
+        id: authUser.id,
+        nickname,
+        className
     };
 
     await checkBan();
+
     if (!currentUser) return;
 
     await loadPixels();
     await checkAdmin();
 
     connectRealtime();
+
     enterGame();
 
-  } catch (error) {
-    console.error(error);
-    alert("Не удалось загрузить данные: " + error.message);
-  }
+}
+
+
+// =====================================
+// ВХОД
+// =====================================
+
+async function doLogin(nickname, password) {
+
+    let { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    let authUser = sessionData.session?.user;
+
+    if (!authUser) {
+
+        const result = await db.auth.signInAnonymously();
+
+        if (result.error) throw result.error;
+
+        authUser = result.data.user;
+
+    }
+
+    const { data, error } = await db.rpc(
+        "login_profile",
+        {
+            p_username: nickname,
+            p_password: password
+        }
+    );
+
+    if (error) throw error;
+
+    if (!data || !data.length) {
+        throw new Error("Не удалось получить профиль.");
+    }
+
+    const className = data[0].class_name;
+
+    currentUser = {
+        id: authUser.id,
+        nickname,
+        className
+    };
+
+    await checkBan();
+
+    if (!currentUser) return;
+
+    await loadPixels();
+    await checkAdmin();
+
+    connectRealtime();
+
+    enterGame();
+
+}
+
+
+// =====================================
+// ДОПОЛНИТЕЛЬНАЯ РЕГИСТРАЦИЯ
+// =====================================
+
+async function register() {
+
+    const nickname =
+    document.getElementById("nickname").value.trim();
+
+    const password =
+    document.getElementById("password").value;
+
+    const classNumber =
+    document.getElementById("classNumber").value;
+
+    const classLetter =
+    document.getElementById("classLetter").value;
+
+    const agree =
+    document.getElementById("agreeRules").checked;
+
+    if (!nickname || !password || !classNumber || !classLetter) {
+        return alert("Заполни все поля!");
+    }
+
+    if (!/^[\p{L}\p{N}_ -]{2,20}$/u.test(nickname)) {
+        return alert("Недопустимый ник.");
+    }
+
+    if (password.length < 4) {
+        return alert("Пароль минимум 4 символа.");
+    }
+
+    if (!agree) {
+        return alert("Нужно согласиться с правилами.");
+    }
+
+    try {
+
+        await doRegister(
+            nickname,
+            password,
+            classNumber + classLetter
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (
+            error.code === "P0001" &&
+            error.message.includes("USERNAME_TAKEN")
+        ) {
+
+            alert("Этот ник уже занят. Попробуй войти.");
+
+        } else {
+
+            alert("Ошибка регистрации: " + error.message);
+
+        }
+
+    }
+
+}
+
+
+// =====================================
+// ДОПОЛНИТЕЛЬНЫЙ ВХОД
+// =====================================
+
+async function login() {
+
+    const nickname =
+    document.getElementById("nickname").value.trim();
+
+    const password =
+    document.getElementById("password").value;
+
+    if (!nickname || !password) {
+        return alert("Введи ник и пароль.");
+    }
+
+    try {
+
+        await doLogin(nickname, password);
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (error.code === "P0001" &&
+            error.message.includes("USER_NOT_FOUND")) {
+
+            alert("Пользователь не найден.");
+
+        } else if (
+            error.code === "P0001" &&
+            error.message.includes("WRONG_PASSWORD")
+        ) {
+
+            alert("Неверный пароль.");
+
+        } else if (
+            error.code === "P0001" &&
+            error.message.includes("LOCKED")
+        ) {
+
+            alert("Слишком много попыток. Подожди 15 минут.");
+
+        } else {
+
+            alert("Ошибка входа: " + error.message);
+
+        }
+
+    }
+
+}
+
+
+// =====================================
+// ГЛАВНАЯ КНОПКА ВХОДА
+// =====================================
+
+async function enterBattle() {
+
+    const nickname =
+    document.getElementById("nickname").value.trim();
+
+    const password =
+    document.getElementById("password").value;
+
+    const classNumber =
+    document.getElementById("classNumber").value;
+
+    const classLetter =
+    document.getElementById("classLetter").value;
+
+    const agree =
+    document.getElementById("agreeRules").checked;
+
+    if (!nickname || !password) {
+
+        alert("Введи ник и пароль.");
+        return;
+
+    }
+
+    if (!/^[\p{L}\p{N}_ -]{2,20}$/u.test(nickname)) {
+
+        alert("Никнейм должен содержать от 2 до 20 допустимых символов.");
+        return;
+
+    }
+
+    if (password.length < 4) {
+
+        alert("Пароль должен быть не короче 4 символов.");
+        return;
+
+    }
+
+    if (Date.now() > END_DATE.getTime()) {
+
+        alert("Конкурс уже завершён!");
+        return;
+
+    }
+
+    const button =
+    document.getElementById("enterButton");
+
+    button.disabled = true;
+
+    document.getElementById("authStatus").textContent =
+    "Проверка...";
+
+    try {
+
+        const { data: exists, error: existsErr } =
+        await db.rpc(
+            "username_exists",
+            {
+                p_username: nickname
+            }
+        );
+
+        if (existsErr) throw existsErr;
+
+        if (exists) {
+
+            await doLogin(nickname, password);
+
+        } else {
+
+            if (!classNumber || !classLetter) {
+
+                alert("Для регистрации выбери класс и букву.");
+                return;
+
+            }
+
+            if (!agree) {
+
+                alert("Для регистрации нужно согласиться с правилами.");
+                return;
+
+            }
+
+            await doRegister(
+                nickname,
+                password,
+                classNumber + classLetter
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        const msg = error.message || "";
+
+        if (
+            error.code === "P0001" &&
+            msg.includes("WRONG_PASSWORD")
+        ) {
+
+            alert(
+                "Неверный пароль для ника «" + nickname + "».\n\n" +
+                "Проверь пароль и попробуй снова."
+            );
+
+        } else if (
+            error.code === "P0001" &&
+            msg.includes("LOCKED")
+        ) {
+
+            alert("Слишком много неудачных попыток. Подожди 15 минут.");
+
+        } else if (
+            error.code === "P0001" &&
+            msg.includes("USERNAME_TAKEN")
+        ) {
+
+            alert("Этот ник уже занят.");
+
+        } else if (
+            error.code === "P0001" &&
+            msg.includes("WEAK_PASSWORD")
+        ) {
+
+            alert("Слишком короткий пароль.");
+
+        } else {
+
+            alert("Не удалось войти: " + msg);
+
+        }
+
+    } finally {
+
+        button.disabled = false;
+
+        document.getElementById("authStatus").textContent = "";
+
+    }
+
+}
+
+
+// =====================================
+// ИГРОВАЯ СТРАНИЦА
+// =====================================
+
+function enterGame() {
+
+    document.getElementById("playerInfo").textContent =
+    currentUser.nickname +
+    " | Класс: " +
+    currentUser.className;
+
+    adminMode = false;
+
+    showPage("gamePage");
+
+    draw();
+    updateCooldown();
+
+}
+
+
+// =====================================
+// ВОССТАНОВЛЕНИЕ СЕССИИ
+// =====================================
+
+async function restoreSession() {
+
+    try {
+
+        const { data, error } = await db.auth.getSession();
+
+        if (error) throw error;
+
+        const authUser = data.session?.user;
+
+        if (!authUser) return;
+
+        const { data: rows, error: profErr } =
+        await db.rpc("get_my_profile");
+
+        if (profErr) throw profErr;
+
+        if (!rows || rows.length === 0) {
+
+            await db.auth.signOut();
+
+            showPage("registrationPage");
+
+            return;
+
+        }
+
+        currentUser = {
+
+            id: authUser.id,
+            nickname: rows[0].username,
+            className: rows[0].class_name
+
+        };
+
+        await checkBan();
+
+        if (!currentUser) return;
+
+        await loadPixels();
+        await checkAdmin();
+
+        connectRealtime();
+
+        enterGame();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Не удалось загрузить данные: " + error.message);
+
+    }
+
 }
 
 
@@ -927,24 +1290,28 @@ async function restoreSession() {
 
 async function checkBan() {
 
-if (!currentUser) return;
+    if (!currentUser) return;
 
-const { data, error } = await db
-.from("bans")
-.select("user_id")
-.eq("user_id", currentUser.id)
-.maybeSingle();
+    const { data, error } = await db
+    .from("bans")
+    .select("user_id")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
 
-if (error) throw error;
+    if (error) throw error;
 
-if (data) {
+    if (data) {
 
-alert("Твой аккаунт заблокирован!");
-currentUser = null;
+        alert("Твой аккаунт заблокирован!");
 
-await db.auth.signOut();
-showPage("registrationPage");
-}
+        currentUser = null;
+
+        await db.auth.signOut();
+
+        showPage("registrationPage");
+
+    }
+
 }
 
 
@@ -954,40 +1321,56 @@ showPage("registrationPage");
 
 async function checkAdmin() {
 
-const { data, error } = await db
-.from("admins")
-.select("user_id")
-.eq("user_id", currentUser.id)
-.maybeSingle();
+    if (!currentUser) return;
 
-if (error) throw error;
+    const { data, error } = await db
+    .from("admins")
+    .select("user_id")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
 
-isAdmin = !!data;
+    if (error) throw error;
+
+    isAdmin = !!data;
+
 }
 
 
 async function openAdmin() {
 
-if (!currentUser) return;
+    if (!currentUser) return;
 
-await checkAdmin();
+    await checkAdmin();
 
-if (!isAdmin) {
-alert("У тебя нет прав администратора!");
-return;
-}
+    if (!isAdmin) {
 
-adminMode = true;
-showPage("adminPage");
+        alert("У тебя нет прав администратора!");
+
+        return;
+
+    }
+
+    adminMode = true;
+
+    showPage("adminPage");
+
 }
 
 
 document.addEventListener("keydown", e => {
 
-if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
-e.preventDefault();
-openAdmin();
-}
+    if (
+        e.ctrlKey &&
+        e.shiftKey &&
+        e.key.toLowerCase() === "a"
+    ) {
+
+        e.preventDefault();
+
+        openAdmin();
+
+    }
+
 });
 
 
@@ -997,18 +1380,23 @@ openAdmin();
 
 async function logout() {
 
-if (realtimeChannel) {
-await db.removeChannel(realtimeChannel);
-realtimeChannel = null;
-}
+    if (realtimeChannel) {
 
-await db.auth.signOut();
+        await db.removeChannel(realtimeChannel);
 
-currentUser = null;
-isAdmin = false;
-adminMode = false;
+        realtimeChannel = null;
 
-showPage("registrationPage");
+    }
+
+    await db.auth.signOut();
+
+    currentUser = null;
+
+    isAdmin = false;
+    adminMode = false;
+
+    showPage("registrationPage");
+
 }
 
 
@@ -1018,30 +1406,34 @@ showPage("registrationPage");
 
 async function loadPixels() {
 
-const { data, error } = await db
-.from("pixels")
-.select("*");
+    const { data, error } = await db
+    .from("pixels")
+    .select("*");
 
-if (error) throw error;
+    if (error) throw error;
 
-pixels = {};
+    pixels = {};
 
-data.forEach(pixel => {
+    data.forEach(pixel => {
 
-if (
-pixel.x < 0 || pixel.x >= GRID_SIZE ||
-pixel.y < 0 || pixel.y >= GRID_SIZE
-) return;
+        if (
+            pixel.x < 0 || pixel.x >= GRID_SIZE ||
+            pixel.y < 0 || pixel.y >= GRID_SIZE
+        ) return;
 
-pixels[pixel.x + "_" + pixel.y] = {
-color: pixel.color,
-author: pixel.author,
-className: pixel.class_name,
-userId: pixel.user_id
-};
-});
+        pixels[pixel.x + "_" + pixel.y] = {
 
-draw();
+            color: pixel.color,
+            author: pixel.author,
+            className: pixel.class_name,
+            userId: pixel.user_id
+
+        };
+
+    });
+
+    draw();
+
 }
 
 
@@ -1051,97 +1443,183 @@ draw();
 
 function connectRealtime() {
 
-if (realtimeChannel) {
-db.removeChannel(realtimeChannel);
-}
+    if (realtimeChannel) {
 
-realtimeChannel = db
-.channel("pixel-battle-live")
+        db.removeChannel(realtimeChannel);
 
-.on(
-"postgres_changes",
-{
-event: "*",
-schema: "public",
-table: "pixels"
-},
-payload => {
+    }
 
-const pixel = payload.new;
-const old = payload.old;
+    realtimeChannel = db
+    .channel("pixel-battle-live")
 
-if (payload.eventType === "DELETE") {
+    .on(
+        "postgres_changes",
+        {
+            event: "*",
+            schema: "public",
+            table: "pixels"
+        },
+        payload => {
 
-const key = old.x + "_" + old.y;
-delete pixels[key];
+            const pixel = payload.new;
+            const old = payload.old;
 
-} else {
+            if (payload.eventType === "DELETE") {
 
-if (
-pixel.x < 0 || pixel.x >= GRID_SIZE ||
-pixel.y < 0 || pixel.y >= GRID_SIZE
-) return;
+                const key = old.x + "_" + old.y;
 
-const key = pixel.x + "_" + pixel.y;
+                delete pixels[key];
 
-pixels[key] = {
-color: pixel.color,
-author: pixel.author,
-className: pixel.class_name,
-userId: pixel.user_id
-};
-}
+            } else {
 
-draw();
+                if (
+                    pixel.x < 0 || pixel.x >= GRID_SIZE ||
+                    pixel.y < 0 || pixel.y >= GRID_SIZE
+                ) return;
 
-if (
-document.getElementById("adminPage")
-.classList.contains("active")
-) {
-updateAdmin();
-}
-}
-)
+                const key = pixel.x + "_" + pixel.y;
 
-.on(
-"postgres_changes",
-{
-event: "*",
-schema: "public",
-table: "bans",
-filter: "user_id=eq." + currentUser.id
-},
-async () => {
-await checkBan();
-}
-)
+                pixels[key] = {
 
-.subscribe();
+                    color: pixel.color,
+                    author: pixel.author,
+                    className: pixel.class_name,
+                    userId: pixel.user_id
+
+                };
+
+            }
+
+            draw();
+
+            if (
+                document.getElementById("adminPage")
+                .classList.contains("active")
+            ) {
+
+                updateAdmin();
+
+            }
+
+        }
+    )
+
+    .on(
+        "postgres_changes",
+        {
+            event: "*",
+            schema: "public",
+            table: "bans",
+            filter: "user_id=eq." + currentUser.id
+        },
+        async () => {
+
+            await checkBan();
+
+        }
+    )
+
+    .subscribe();
+
 }
 
 
 // =====================================
-// РИСОВАНИЕ
+// РИСОВАНИЕ И ЧЁРНАЯ СЕТКА
 // =====================================
 
 function draw() {
 
-ctx.fillStyle = "#FFFFFF";
-ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+    // Белый фон
 
-for (const key in pixels) {
+    ctx.fillStyle = "#FFFFFF";
 
-const [x, y] = key.split("_").map(Number);
+    ctx.fillRect(
+        0,
+        0,
+        CANVAS_SIZE,
+        CANVAS_SIZE
+    );
 
-ctx.fillStyle = pixels[key].color;
-ctx.fillRect(x, y, 1, 1);
-}
 
-if (hoveredCell) {
+    // Установленные пиксели
 
-ctx.fillStyle = "rgba(96,165,250,0.65)";
-ctx.fillRect(hoveredCell.x, hoveredCell.y, 1, 1);
-}
+    for (const key in pixels) {
+
+        const [x, y] = key.split("_").map(Number);
+
+        ctx.fillStyle = pixels[key].color;
+
+        ctx.fillRect(x, y, 1, 1);
+
+    }
+
+
+    // =================================
+    // ЧЁРНАЯ СЕТКА НА ВСЁМ ХОЛСТЕ
+    // =================================
+
+    ctx.beginPath();
+
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.65)";
+
+    ctx.lineWidth = 0.35;
+
+    // Вертикальные линии
+
+    for (let x = 0; x <= CANVAS_SIZE; x++) {
+
+        ctx.moveTo(x, 0);
+
+        ctx.lineTo(x, CANVAS_SIZE);
+
+    }
+
+    // Горизонтальные линии
+
+    for (let y = 0; y <= CANVAS_SIZE; y++) {
+
+        ctx.moveTo(0, y);
+
+        ctx.lineTo(CANVAS_SIZE, y);
+
+    }
+
+    ctx.stroke();
+
+
+    // =================================
+    // ПОДСВЕТКА ПИКСЕЛЯ ПОД КУРСОРОМ
+    // =================================
+
+    if (hoveredCell) {
+
+        // Голубая заливка
+
+        ctx.fillStyle = "rgba(96, 165, 250, 0.45)";
+
+        ctx.fillRect(
+            hoveredCell.x,
+            hoveredCell.y,
+            1,
+            1
+        );
+
+        // Голубая рамка
+
+        ctx.strokeStyle = "#2563EB";
+
+        ctx.lineWidth = 0.7;
+
+        ctx.strokeRect(
+            hoveredCell.x,
+            hoveredCell.y,
+            1,
+            1
+        );
+
+    }
+
 }
 
 
@@ -1151,22 +1629,25 @@ ctx.fillRect(hoveredCell.x, hoveredCell.y, 1, 1);
 
 function getCellPosition(event) {
 
-const rect = canvas.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
 
-const x = Math.floor(
-(event.clientX - rect.left) / rect.width * GRID_SIZE
-);
+    const x = Math.floor(
+        (event.clientX - rect.left) /
+        rect.width * GRID_SIZE
+    );
 
-const y = Math.floor(
-(event.clientY - rect.top) / rect.height * GRID_SIZE
-);
+    const y = Math.floor(
+        (event.clientY - rect.top) /
+        rect.height * GRID_SIZE
+    );
 
-if (
-x < 0 || y < 0 ||
-x >= GRID_SIZE || y >= GRID_SIZE
-) return null;
+    if (
+        x < 0 || y < 0 ||
+        x >= GRID_SIZE || y >= GRID_SIZE
+    ) return null;
 
-return { x, y };
+    return { x, y };
+
 }
 
 
@@ -1176,53 +1657,88 @@ return { x, y };
 
 async function placePixel(position) {
 
-if (!currentUser) return;
+    if (!currentUser) return;
 
-if (Date.now() > END_DATE.getTime()) {
-alert("Конкурс завершён!");
-return;
-}
+    if (Date.now() > END_DATE.getTime()) {
 
-if (adminMode) {
-selectedPixel = position.x + "_" + position.y;
-updateAdminSelection();
-return;
-}
+        alert("Конкурс завершён!");
 
-await checkBan();
-if (!currentUser) return;
+        return;
 
-const now = Date.now();
+    }
 
-const remaining = COOLDOWN -
-Math.floor((now - getLastPixelTime()) / 1000);
+    if (adminMode) {
 
-if (remaining > 0) {
-alert("Подожди ещё " + remaining + " сек.!");
-return;
-}
+        selectedPixel = position.x + "_" + position.y;
 
-const color = document.getElementById("colorPicker").value;
+        updateAdminSelection();
 
-const { error } = await db
-.from("pixels")
-.upsert({
-x: position.x,
-y: position.y,
-color,
-user_id: currentUser.id,
-author: currentUser.nickname,
-class_name: currentUser.className
-}, { onConflict: "x,y" });
+        return;
 
-if (error) {
-console.error(error);
-alert("Не удалось поставить пиксель: " + error.message);
-return;
-}
+    }
 
-setLastPixelTime(now);
-updateCooldown();
+    await checkBan();
+
+    if (!currentUser) return;
+
+    const now = Date.now();
+
+    const remaining = COOLDOWN -
+    Math.floor((now - getLastPixelTime()) / 1000);
+
+    if (remaining > 0) {
+
+        alert("Подожди ещё " + remaining + " сек.!");
+
+        return;
+
+    }
+
+    const color =
+    document.getElementById("colorPicker").value;
+
+    const { error } = await db
+    .from("pixels")
+    .upsert({
+
+        x: position.x,
+        y: position.y,
+        color,
+        user_id: currentUser.id,
+        author: currentUser.nickname,
+        class_name: currentUser.className
+
+    }, {
+        onConflict: "x,y"
+    });
+
+    if (error) {
+
+        console.error(error);
+
+        alert("Не удалось поставить пиксель: " + error.message);
+
+        return;
+
+    }
+
+    // Обновляем локально сразу
+
+    pixels[position.x + "_" + position.y] = {
+
+        color,
+        author: currentUser.nickname,
+        className: currentUser.className,
+        userId: currentUser.id
+
+    };
+
+    setLastPixelTime(now);
+
+    draw();
+
+    updateCooldown();
+
 }
 
 
@@ -1232,29 +1748,40 @@ updateCooldown();
 
 canvas.addEventListener("pointermove", event => {
 
-if (isPanning) return;
+    if (isPanning) return;
 
-hoveredCell = getCellPosition(event);
-draw();
+    hoveredCell = getCellPosition(event);
+
+    draw();
+
 });
 
 
 canvas.addEventListener("pointerleave", () => {
 
-if (!isPanning) {
-hoveredCell = null;
-draw();
-}
+    if (!isPanning) {
+
+        hoveredCell = null;
+
+        draw();
+
+    }
+
 });
 
 
 canvas.addEventListener("click", event => {
 
-if (event.button !== 0) return;
+    if (event.button !== 0) return;
 
-const position = getCellPosition(event);
+    const position = getCellPosition(event);
 
-if (position) placePixel(position);
+    if (position) {
+
+        placePixel(position);
+
+    }
+
 });
 
 
@@ -1262,41 +1789,53 @@ if (position) placePixel(position);
 // ПЕРЕМЕЩЕНИЕ ХОЛСТА
 // =====================================
 
-viewport.addEventListener("contextmenu", e => e.preventDefault());
+viewport.addEventListener("contextmenu", e => {
+
+    e.preventDefault();
+
+});
 
 
 viewport.addEventListener("pointerdown", event => {
 
-if (event.button !== 2) return;
+    if (event.button !== 2) return;
 
-isPanning = true;
+    isPanning = true;
 
-panStartX = event.clientX;
-panStartY = event.clientY;
+    panStartX = event.clientX;
+    panStartY = event.clientY;
 
-originalPanX = panX;
-originalPanY = panY;
+    originalPanX = panX;
+    originalPanY = panY;
 
-viewport.setPointerCapture(event.pointerId);
+    viewport.setPointerCapture(event.pointerId);
+
 });
 
 
 viewport.addEventListener("pointermove", event => {
 
-if (!isPanning) return;
+    if (!isPanning) return;
 
-panX = originalPanX + event.clientX - panStartX;
-panY = originalPanY + event.clientY - panStartY;
+    panX = originalPanX +
+    event.clientX - panStartX;
 
-updateTransform();
+    panY = originalPanY +
+    event.clientY - panStartY;
+
+    updateTransform();
+
 });
 
 
 function stopPanning() {
-isPanning = false;
+
+    isPanning = false;
+
 }
 
 viewport.addEventListener("pointerup", stopPanning);
+
 viewport.addEventListener("pointercancel", stopPanning);
 
 
@@ -1306,37 +1845,47 @@ viewport.addEventListener("pointercancel", stopPanning);
 
 function changeZoom(amount) {
 
-zoom = Math.max(0.5, Math.min(4, zoom + amount));
-updateTransform();
+    zoom = Math.max(
+        0.5,
+        Math.min(4, zoom + amount)
+    );
+
+    updateTransform();
+
 }
 
 
 function updateTransform() {
 
-stage.style.transform =
-"translate(" + panX + "px," + panY + "px) scale(" + zoom + ")";
+    stage.style.transform =
+    "translate(" + panX + "px," +
+    panY + "px) scale(" + zoom + ")";
 
-document.getElementById("zoomValue").textContent =
-Math.round(zoom * 100) + "%";
+    document.getElementById("zoomValue").textContent =
+    Math.round(zoom * 100) + "%";
+
 }
 
 
 function resetView() {
 
-zoom = 1;
-panX = 0;
-panY = 0;
+    zoom = 1;
 
-updateTransform();
+    panX = 0;
+    panY = 0;
+
+    updateTransform();
+
 }
 
 
 function moveCanvas(x, y) {
 
-panX += x;
-panY += y;
+    panX += x;
+    panY += y;
 
-updateTransform();
+    updateTransform();
+
 }
 
 
@@ -1346,61 +1895,85 @@ updateTransform();
 
 function updateCooldown() {
 
-const text = document.getElementById("cooldownText");
+    const text =
+    document.getElementById("cooldownText");
 
-if (!currentUser) {
-text.textContent = "";
-return;
-}
+    if (!currentUser) {
 
-if (Date.now() > END_DATE.getTime()) {
-text.textContent = "Рисование завершено!";
-return;
-}
+        text.textContent = "";
 
-const remaining = Math.max(
-0,
-COOLDOWN - Math.floor(
-(Date.now() - getLastPixelTime()) / 1000
-)
-);
+        return;
 
-text.textContent = remaining > 0
-? "⏳ Следующий пиксель через: " + remaining + " сек."
-: "✅ Можно ставить пиксель!";
+    }
+
+    if (Date.now() > END_DATE.getTime()) {
+
+        text.textContent = "Рисование завершено!";
+
+        return;
+
+    }
+
+    const remaining = Math.max(
+        0,
+        COOLDOWN - Math.floor(
+            (Date.now() - getLastPixelTime()) / 1000
+        )
+    );
+
+    text.textContent = remaining > 0
+        ? "⏳ Следующий пиксель через: " + remaining + " сек."
+        : "✅ Можно ставить пиксель!";
+
 }
 
 setInterval(updateCooldown, 250);
 
 
 // =====================================
-// ТАЙМЕР
+// ТАЙМЕР КОНКУРСА
 // =====================================
 
 function updateEventTimer() {
 
-const timer = document.getElementById("eventTimer");
-const remaining = END_DATE.getTime() - Date.now();
+    const timer =
+    document.getElementById("eventTimer");
 
-if (remaining <= 0) {
-timer.textContent = "КОНКУРС ЗАВЕРШЁН";
-updateCooldown();
-return;
-}
+    const remaining =
+    END_DATE.getTime() - Date.now();
 
-const days = Math.floor(remaining / 86400000);
-const hours = Math.floor((remaining % 86400000) / 3600000);
-const minutes = Math.floor((remaining % 3600000) / 60000);
-const seconds = Math.floor((remaining % 60000) / 1000);
+    if (remaining <= 0) {
 
-timer.textContent =
-days + " д. " +
-hours + " ч. " +
-minutes + " мин. " +
-seconds + " сек.";
+        timer.textContent = "КОНКУРС ЗАВЕРШЁН";
+
+        updateCooldown();
+
+        return;
+
+    }
+
+    const days =
+    Math.floor(remaining / 86400000);
+
+    const hours =
+    Math.floor((remaining % 86400000) / 3600000);
+
+    const minutes =
+    Math.floor((remaining % 3600000) / 60000);
+
+    const seconds =
+    Math.floor((remaining % 60000) / 1000);
+
+    timer.textContent =
+    days + " д. " +
+    hours + " ч. " +
+    minutes + " мин. " +
+    seconds + " сек.";
+
 }
 
 setInterval(updateEventTimer, 1000);
+
 updateEventTimer();
 
 
@@ -1410,79 +1983,120 @@ updateEventTimer();
 
 async function updateAdmin() {
 
-if (!isAdmin) return;
+    if (!isAdmin) return;
 
-const usersList = document.getElementById("usersList");
-const pixelsList = document.getElementById("pixelsList");
+    const usersList =
+    document.getElementById("usersList");
 
-usersList.innerHTML = "Загрузка...";
-pixelsList.innerHTML = "Загрузка...";
+    const pixelsList =
+    document.getElementById("pixelsList");
 
-const [profilesResult, bansResult] = await Promise.all([
-  db.rpc("admin_list_profiles"),
-  db.from("bans").select("*")
-]);
+    usersList.innerHTML = "Загрузка...";
 
-if (profilesResult.error || bansResult.error) {
-usersList.textContent = "Ошибка загрузки участников.";
-return;
-}
+    pixelsList.innerHTML = "Загрузка...";
 
-users = profilesResult.data;
-bans = bansResult.data;
+    const [profilesResult, bansResult] =
+    await Promise.all([
 
-usersList.innerHTML = "";
-pixelsList.innerHTML = "";
+        db.rpc("admin_list_profiles"),
 
-users.forEach(user => {
+        db.from("bans").select("*")
 
-const banned = bans.some(b => b.user_id === user.id);
-const item = document.createElement("div");
-item.className = "admin-user";
+    ]);
 
-const info = document.createElement("span");
+    if (profilesResult.error || bansResult.error) {
 
-info.textContent =
-user.username + " — " + user.class_name +
-(banned ? " (ЗАБЛОКИРОВАН)" : "");
+        usersList.textContent =
+        "Ошибка загрузки участников.";
 
-const button = document.createElement("button");
-button.className = banned ? "success" : "danger";
-button.textContent = banned ? "Разблокировать" : "Бан";
-button.onclick = () => toggleBan(user);
+        return;
 
-item.append(info, button);
-usersList.appendChild(item);
-});
+    }
+
+    users = profilesResult.data || [];
+
+    bans = bansResult.data || [];
+
+    usersList.innerHTML = "";
+
+    pixelsList.innerHTML = "";
 
 
-for (const key in pixels) {
+    // Список участников
 
-const pixel = pixels[key];
-const item = document.createElement("div");
-item.className = "admin-pixel";
+    users.forEach(user => {
 
-const info = document.createElement("span");
+        const banned = bans.some(
+            b => b.user_id === user.id
+        );
 
-info.textContent =
-"Клетка " + key +
-" | Автор: " + pixel.author +
-" | Класс: " + pixel.className;
+        const item = document.createElement("div");
 
-const button = document.createElement("button");
-button.className = "danger";
-button.textContent = "Удалить";
-button.onclick = () => deletePixel(key);
+        item.className = "admin-user";
 
-item.append(info, button);
-pixelsList.appendChild(item);
-}
+        const info = document.createElement("span");
 
-if (Object.keys(pixels).length === 0) {
-pixelsList.textContent = "Пока нет установленных пикселей.";
-}
+        info.textContent =
+        user.username + " — " + user.class_name +
+        (banned ? " (ЗАБЛОКИРОВАН)" : "");
 
-updateAdminSelection();
+        const button = document.createElement("button");
+
+        button.className =
+        banned ? "success" : "danger";
+
+        button.textContent =
+        banned ? "Разблокировать" : "Бан";
+
+        button.onclick = () => toggleBan(user);
+
+        item.append(info, button);
+
+        usersList.appendChild(item);
+
+    });
+
+
+    // Список пикселей
+
+    for (const key in pixels) {
+
+        const pixel = pixels[key];
+
+        const item = document.createElement("div");
+
+        item.className = "admin-pixel";
+
+        const info = document.createElement("span");
+
+        info.textContent =
+        "Клетка " + key +
+        " | Автор: " + pixel.author +
+        " | Класс: " + pixel.className;
+
+        const button = document.createElement("button");
+
+        button.className = "danger";
+
+        button.textContent = "Удалить";
+
+        button.onclick = () => deletePixel(key);
+
+        item.append(info, button);
+
+        pixelsList.appendChild(item);
+
+    }
+
+    if (Object.keys(pixels).length === 0) {
+
+        pixelsList.textContent =
+        "Пока нет установленных пикселей.";
+
+    }
+
+    updateAdminSelection();
+
 }
 
 
@@ -1492,37 +2106,43 @@ updateAdminSelection();
 
 async function toggleBan(user) {
 
-if (!isAdmin) return;
+    if (!isAdmin) return;
 
-const existing = bans.find(b => b.user_id === user.id);
+    const existing = bans.find(
+        b => b.user_id === user.id
+    );
 
-if (existing) {
+    if (existing) {
 
-const { error } = await db
-.from("bans")
-.delete()
-.eq("user_id", user.id);
+        const { error } = await db
+        .from("bans")
+        .delete()
+        .eq("user_id", user.id);
 
-if (error) return alert(error.message);
+        if (error) return alert(error.message);
 
-alert("Участник разблокирован!");
+        alert("Участник разблокирован!");
 
-} else {
+    } else {
 
-const { error } = await db
-.from("bans")
-.insert({
-user_id: user.id,
-nickname: user.username,
-class_name: user.class_name
-});
+        const { error } = await db
+        .from("bans")
+        .insert({
 
-if (error) return alert(error.message);
+            user_id: user.id,
+            nickname: user.username,
+            class_name: user.class_name
 
-alert("Участник заблокирован!");
-}
+        });
 
-await updateAdmin();
+        if (error) return alert(error.message);
+
+        alert("Участник заблокирован!");
+
+    }
+
+    await updateAdmin();
+
 }
 
 
@@ -1532,59 +2152,82 @@ await updateAdmin();
 
 async function deletePixel(key) {
 
-if (!isAdmin) return;
+    if (!isAdmin) return;
 
-const [x, y] = key.split("_").map(Number);
+    const [x, y] = key.split("_").map(Number);
 
-const { error } = await db
-.from("pixels")
-.delete()
-.eq("x", x)
-.eq("y", y);
+    const { error } = await db
+    .from("pixels")
+    .delete()
+    .eq("x", x)
+    .eq("y", y);
 
-if (error) {
-alert("Ошибка удаления: " + error.message);
-return;
-}
+    if (error) {
 
-delete pixels[key];
-draw();
-updateAdmin();
+        alert("Ошибка удаления: " + error.message);
+
+        return;
+
+    }
+
+    delete pixels[key];
+
+    draw();
+
+    updateAdmin();
+
 }
 
 
 function updateAdminSelection() {
 
-const info = document.getElementById("adminCanvasInfo");
+    const info =
+    document.getElementById("adminCanvasInfo");
 
-if (!selectedPixel) {
-info.textContent = "Выбранный пиксель: нет";
-return;
-}
+    if (!selectedPixel) {
 
-const pixel = pixels[selectedPixel];
+        info.textContent =
+        "Выбранный пиксель: нет";
 
-info.textContent = pixel
-? "Клетка: " + selectedPixel +
-" | Автор: " + pixel.author +
-" | Класс: " + pixel.className
-: "Выбранная клетка пустая: " + selectedPixel;
+        return;
+
+    }
+
+    const pixel = pixels[selectedPixel];
+
+    info.textContent = pixel
+
+        ? "Клетка: " + selectedPixel +
+          " | Автор: " + pixel.author +
+          " | Класс: " + pixel.className
+
+        : "Выбранная клетка пустая: " + selectedPixel;
+
 }
 
 
 async function deleteSelectedPixel() {
 
-if (!isAdmin || !selectedPixel || !pixels[selectedPixel]) {
-alert("Сначала выбери существующий пиксель!");
-return;
-}
+    if (
+        !isAdmin ||
+        !selectedPixel ||
+        !pixels[selectedPixel]
+    ) {
 
-if (!confirm("Удалить выбранный пиксель?")) return;
+        alert("Сначала выбери существующий пиксель!");
 
-await deletePixel(selectedPixel);
+        return;
 
-selectedPixel = null;
-updateAdminSelection();
+    }
+
+    if (!confirm("Удалить выбранный пиксель?")) return;
+
+    await deletePixel(selectedPixel);
+
+    selectedPixel = null;
+
+    updateAdminSelection();
+
 }
 
 
@@ -1593,7 +2236,9 @@ updateAdminSelection();
 // =====================================
 
 draw();
+
 updateTransform();
+
 restoreSession();
 
 </script>
